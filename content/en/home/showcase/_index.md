@@ -28,7 +28,7 @@ trait Greet {
     const PREFIX: &'static str = "Hello";
 
     fn greet(&self) -> String {
-        format!("{}!", String::from(Self::PREFIX))
+        format!("{}!", Self::PREFIX)
     }
 }
 impl Greet for Person {}
