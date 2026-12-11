@@ -23,6 +23,7 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Perplexity-User
 User-agent: Google-Agent
+User-agent: Google-CloudVertexBot
 User-agent: DeepSeekBot
 User-agent: PerplexityBot
 User-agent: CCBot
