@@ -1,15 +1,15 @@
 User-agent: Googlebot
-User-agent: Google-Extended
-User-agent: Bingbot
 User-agent: YandexBot
-User-agent: baiduspider
 User-agent: Applebot
-User-agent: Applebot-Extended
 User-agent: DuckDuckBot
-User-agent: DuckAssistBot
 User-agent: NaverBot
 Allow: /
 
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Bingbot
+User-agent: baiduspider
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
