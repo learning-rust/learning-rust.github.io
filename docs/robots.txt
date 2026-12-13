@@ -6,6 +6,8 @@ User-agent: NaverBot
 Allow: /
 
 User-agent: Google-Extended
+User-agent: YandexAdditional
+User-agent: YandexAdditionalBot
 User-agent: Applebot-Extended
 User-agent: DuckAssistBot
 User-agent: Bingbot
