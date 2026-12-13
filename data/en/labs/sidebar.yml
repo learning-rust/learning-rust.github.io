@@ -3,8 +3,9 @@
     - title: Overview
 
 - title: RESTful API Workspace
+  subSection: rest-api
   pages:
-    - title: Building a Containerized RESTful API
+    - title: Overview
     - title: Initialize the Server
     - title: Configuration and Middleware
     - title: Database and DB Migrations
@@ -13,6 +14,8 @@
     - title: OpenAPI Specification
     - title: What's Next?
 
-- title: AUTHN API Workspace
+- title: AuthN Platform Workspace
+  subSection: auth-platform
   pages:
-    - title: Building an Authentication RESTful API
+    - title: Overview
+    - title: Architecture

@@ -1,4 +1,53 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Learning Rust</title><link>https://learning-rust.github.io/</link><description>Recent content on Learning Rust</description><generator>Hugo</generator><language>en-US</language><atom:link href="https://learning-rust.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Borrowing</title><link>https://learning-rust.github.io/docs/borrowing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/borrowing/</guid><description>&lt;h2 id="borrowing"&gt;Borrowing&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Learning Rust</title><link>https://learning-rust.github.io/</link><description>Recent content on Learning Rust</description><generator>Hugo</generator><language>en-US</language><atom:link href="https://learning-rust.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Architecture</title><link>https://learning-rust.github.io/labs/auth-platform/architecture/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/auth-platform/architecture/</guid><description>&lt;h2 id="login-with-google-flow-oauth2-pkce"&gt;Login with Google Flow (OAuth2/ PKCE)&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.oauth2-login-with-google.jpg" alt="Login with Google Flow"&gt;&lt;/p&gt;
+&lt;h2 id="api-doc"&gt;API Doc&lt;/h2&gt;
+&lt;h3 id="post-v1register"&gt;&lt;code&gt;[POST] /v1/register&lt;/code&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Request&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;email&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;user@mail.com&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;password&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;P@ssword123!&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;password_confirm&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;P@ssword123!&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Response&lt;/strong&gt; : 201&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="post-v1login"&gt;&lt;code&gt;[POST] /v1/login&lt;/code&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Request&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;device_name&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;iPhone 18 Pro&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;email&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;user@mail.com&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;password&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;P@ssword123!&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Response&lt;/strong&gt; : 200&lt;/p&gt;
+
+
+
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;access_token&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhdXRobi1zZXJ2aWNlIiwic3ViIjoiNDU0YzdjYjktNDdmYy00N2QxLWI0OGMtNGQxYmJhNTM4MmY3IiwiYXVkIjpbImF1dGhuLXNlcnZpY2UiXSwiZXhwIjoxNzkxODgzODc2LCJuYmYiOjE3OTE4ODAyNzYsImlhdCI6MTc5MTg4MDI3NiwianRpIjoiZThhYzU0MTYtZTc5NS00OTJhLTk5NzQtNTQ1NGRmNjJkYjJkIiwianRmIjoiNDA3Mjc5NGYtYmFhOS00ZGMxLWFiMzYtMmZkYWY4Yzc2ZmU1IiwiZGlkIjoiMDFhMTM0NjMtMjg0Yy03NDBkLWFhZTQtZWY1YmE3ZGJhYWRkIn0.fZ7o66oerQvJTaF7cnjA-6Pkqngg52bFQhul1WzLSdCgHJJE20ACSn1R4tPmjntNRiwlnvSkMqCaMcSu1sJhAg&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;token_type&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;Bearer&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;expires_in&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="mi"&gt;3600&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cookies: Secure, HttpOnly, SameSite&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;device_id&lt;/code&gt;: 5e883ae6-dd9f-4752-a0a4-bad440058ab8 (Path: /, Max-Age: 90 days)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;refresh_token&lt;/code&gt;: d969e334-1f45-4822-8faf-1e83cf57f6e6%3A11cb0ece1626dee35799b43317639d2c96ec01e6ee0ee09620ecb28f0a554eb7 (Path: /v1/refresh, Max-Age: 7 days)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Borrowing</title><link>https://learning-rust.github.io/docs/borrowing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/borrowing/</guid><description>&lt;h2 id="borrowing"&gt;Borrowing&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;In a general sense, borrowing is taking something with the promise of returning it.&lt;/p&gt;
@@ -16,37 +65,7 @@
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;Liveness&lt;/p&gt;</description></item><item><title>Building a Containerized RESTful API</title><link>https://learning-rust.github.io/labs/building-a-containerized-restful-api/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/building-a-containerized-restful-api/</guid><description>&lt;div class="alert alert-assignment"&gt;
-	&lt;div class="alert-header"&gt;
-		
-		
-
-	&lt;svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"&gt;&lt;path d="M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h171q8-31 33.5-51.5T480-888q34 0 59.5 20.5T573-816h171q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm108-72h216q15.3 0 25.65-10.29Q576-308.58 576-323.79t-10.35-25.71Q555.3-360 540-360H324q-15.3 0-25.65 10.29Q288-339.42 288-324.21t10.35 25.71Q308.7-288 324-288Zm0-156h312q15.3 0 25.65-10.29Q672-464.58 672-479.79t-10.35-25.71Q651.3-516 636-516H324q-15.3 0-25.65 10.29Q288-495.42 288-480.21t10.35 25.71Q308.7-444 324-444Zm0-156h312q15.3 0 25.65-10.29Q672-620.58 672-635.79t-10.35-25.71Q651.3-672 636-672H324q-15.3 0-25.65 10.29Q288-651.42 288-636.21t10.35 25.71Q308.7-600 324-600Zm173-175q7-7 7-17t-7-17q-7-7-17-7t-17 7q-7 7-7 17t7 17q7 7 17 7t17-7ZM216-216v-528 528Z"/&gt;&lt;/svg&gt;
-
-
-		&lt;span&gt;
-		
-			In this series,
-		
-		&lt;/span&gt;
-	&lt;/div&gt;
-	&lt;div class="alert-body"&gt;
-		&lt;p&gt;We build a production-ready containerized RESTful API server application using Axum, Tokio, Tower, Serde, Toasty ORM, Garde, Utoipa with Docker and PostgreSQL.&lt;/p&gt;</description></item><item><title>Building an Authentication RESTful API</title><link>https://learning-rust.github.io/labs/building-an-authentication-restful-api/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/building-an-authentication-restful-api/</guid><description>&lt;div class="alert alert-assignment"&gt;
-	&lt;div class="alert-header"&gt;
-		
-		
-
-	&lt;svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"&gt;&lt;path d="M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h171q8-31 33.5-51.5T480-888q34 0 59.5 20.5T573-816h171q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm108-72h216q15.3 0 25.65-10.29Q576-308.58 576-323.79t-10.35-25.71Q555.3-360 540-360H324q-15.3 0-25.65 10.29Q288-339.42 288-324.21t10.35 25.71Q308.7-288 324-288Zm0-156h312q15.3 0 25.65-10.29Q672-464.58 672-479.79t-10.35-25.71Q651.3-516 636-516H324q-15.3 0-25.65 10.29Q288-495.42 288-480.21t10.35 25.71Q308.7-444 324-444Zm0-156h312q15.3 0 25.65-10.29Q672-620.58 672-635.79t-10.35-25.71Q651.3-672 636-672H324q-15.3 0-25.65 10.29Q288-651.42 288-636.21t10.35 25.71Q308.7-600 324-600Zm173-175q7-7 7-17t-7-17q-7-7-17-7t-17 7q-7 7-7 17t7 17q7 7 17 7t17-7ZM216-216v-528 528Z"/&gt;&lt;/svg&gt;
-
-
-		&lt;span&gt;
-		
-			In this series,
-		
-		&lt;/span&gt;
-	&lt;/div&gt;
-	&lt;div class="alert-body"&gt;
-		&lt;p&gt;We build a production-grade authentication RESTful API server application using OAuth2.1, Argon2, Blake3, Axum, Tokio, Tower, Serde, Toasty ORM, Garde, Utoipa with Docker and PostgreSQL.&lt;/p&gt;</description></item><item><title>Cargo, Crates and Basic Project Structure</title><link>https://learning-rust.github.io/docs/cargo-crates-and-basic-project-structure/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/cargo-crates-and-basic-project-structure/</guid><description>&lt;h2 id="cargo"&gt;Cargo&lt;/h2&gt;
+&lt;p&gt;Liveness&lt;/p&gt;</description></item><item><title>Cargo, Crates and Basic Project Structure</title><link>https://learning-rust.github.io/docs/cargo-crates-and-basic-project-structure/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/cargo-crates-and-basic-project-structure/</guid><description>&lt;h2 id="cargo"&gt;Cargo&lt;/h2&gt;
 &lt;p&gt;Cargo is Rust’s built-in package manager and build system. It also supports the following actions,&lt;/p&gt;
 &lt;table&gt;
  &lt;thead&gt;
@@ -205,7 +224,7 @@ __ &lt;a href="https://wiki.haskell.org/Combinator" target="_blank" &gt;wiki.has
 		&lt;/span&gt;
 	&lt;/div&gt;
 	&lt;div class="alert-body"&gt;
-		&lt;p&gt;By convention, try to avoid using block comments. Use line comments instead.&lt;/p&gt;</description></item><item><title>Configuration and Middleware</title><link>https://learning-rust.github.io/labs/configuration-and-middleware/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/configuration-and-middleware/</guid><description>&lt;h2 id="server-configuration"&gt;Server Configuration&lt;/h2&gt;
+		&lt;p&gt;By convention, try to avoid using block comments. Use line comments instead.&lt;/p&gt;</description></item><item><title>Configuration and Middleware</title><link>https://learning-rust.github.io/labs/rest-api/configuration-and-middleware/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/configuration-and-middleware/</guid><description>&lt;h2 id="server-configuration"&gt;Server Configuration&lt;/h2&gt;
 
 
 &lt;div class="alert alert-tip"&gt;
@@ -274,7 +293,7 @@ __ &lt;a href="https://wiki.haskell.org/Combinator" target="_blank" &gt;wiki.has
 &lt;li&gt;
 &lt;p&gt;Main crate types are,&lt;/p&gt;</description></item><item><title>Custom Error Types</title><link>https://learning-rust.github.io/docs/custom-error-types/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/custom-error-types/</guid><description>&lt;p&gt;Rust allow us to create our own &lt;code&gt;Err&lt;/code&gt; types. We call them “&lt;em&gt;Custom Error Types&lt;/em&gt;”.&lt;/p&gt;
 &lt;h2 id="error-trait"&gt;Error trait&lt;/h2&gt;
-&lt;p&gt;As you know &lt;strong&gt;traits define the functionality a type must provide&lt;/strong&gt;. But we don’t always need to define new traits for common functionalities, because Rust &lt;strong&gt;standard library provides reusable traits&lt;/strong&gt; which can be implemented on our own types. While creating custom error types the &lt;a href="https://doc.rust-lang.org/std/error/trait.Error.html" target="_blank" &gt;&lt;code&gt;std::error::Error&lt;/code&gt; trait&lt;/a&gt; helps us to convert any type to an &lt;code&gt;Err&lt;/code&gt; type.&lt;/p&gt;</description></item><item><title>Database and DB Migrations</title><link>https://learning-rust.github.io/labs/database-and-db-migrations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/database-and-db-migrations/</guid><description>&lt;h2 id="database-design"&gt;Database Design&lt;/h2&gt;
+&lt;p&gt;As you know &lt;strong&gt;traits define the functionality a type must provide&lt;/strong&gt;. But we don’t always need to define new traits for common functionalities, because Rust &lt;strong&gt;standard library provides reusable traits&lt;/strong&gt; which can be implemented on our own types. While creating custom error types the &lt;a href="https://doc.rust-lang.org/std/error/trait.Error.html" target="_blank" &gt;&lt;code&gt;std::error::Error&lt;/code&gt; trait&lt;/a&gt; helps us to convert any type to an &lt;code&gt;Err&lt;/code&gt; type.&lt;/p&gt;</description></item><item><title>Database and DB Migrations</title><link>https://learning-rust.github.io/labs/rest-api/database-and-db-migrations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/database-and-db-migrations/</guid><description>&lt;h2 id="database-design"&gt;Database Design&lt;/h2&gt;
 
 
 &lt;div class="alert alert-tip"&gt;
@@ -485,7 +504,7 @@ __ &lt;a href="https://wiki.haskell.org/Combinator" target="_blank" &gt;wiki.has
 &lt;li&gt;we can handle them inside the same function. Or,&lt;/li&gt;
 &lt;li&gt;we can return &lt;code&gt;None&lt;/code&gt; and &lt;code&gt;Err&lt;/code&gt; types immediately to the caller. So the caller can decide how to handle them.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;💡 &lt;code&gt;None&lt;/code&gt; types no need to handle by the caller of the function always. But Rusts’ convention to handle &lt;strong&gt;&lt;code&gt;Err&lt;/code&gt;&lt;/strong&gt; types is, &lt;strong&gt;return them immediately to the caller to give more control to the caller to decide how to handle them.&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Form Validation</title><link>https://learning-rust.github.io/labs/form-validation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/form-validation/</guid><description>&lt;div class="alert alert-tip"&gt;
+&lt;p&gt;💡 &lt;code&gt;None&lt;/code&gt; types no need to handle by the caller of the function always. But Rusts’ convention to handle &lt;strong&gt;&lt;code&gt;Err&lt;/code&gt;&lt;/strong&gt; types is, &lt;strong&gt;return them immediately to the caller to give more control to the caller to decide how to handle them.&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Form Validation</title><link>https://learning-rust.github.io/labs/rest-api/form-validation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/form-validation/</guid><description>&lt;div class="alert alert-tip"&gt;
 	&lt;div class="alert-header"&gt;
 		
 		
@@ -705,7 +724,7 @@ However, it&amp;rsquo;s good practice to specify the type on variables when usin
 		&lt;/span&gt;
 	&lt;/div&gt;
 	&lt;div class="alert-body"&gt;
-		&lt;p&gt;This can be any form of &lt;code&gt;self&lt;/code&gt;, &lt;code&gt;&amp;amp;self&lt;/code&gt;, &lt;code&gt;&amp;amp;mut self&lt;/code&gt;, &lt;code&gt;self: Box&amp;lt;Self&amp;gt;&lt;/code&gt;, &lt;code&gt;self: Pin&amp;lt;&amp;amp;mut Self&amp;gt;&lt;/code&gt;, etc.&lt;/p&gt;</description></item><item><title>Initialize the Server</title><link>https://learning-rust.github.io/labs/initialize-the-server/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/initialize-the-server/</guid><description>&lt;h2 id="create-new-workspace"&gt;Create New Workspace&lt;/h2&gt;
+		&lt;p&gt;This can be any form of &lt;code&gt;self&lt;/code&gt;, &lt;code&gt;&amp;amp;self&lt;/code&gt;, &lt;code&gt;&amp;amp;mut self&lt;/code&gt;, &lt;code&gt;self: Box&amp;lt;Self&amp;gt;&lt;/code&gt;, &lt;code&gt;self: Pin&amp;lt;&amp;amp;mut Self&amp;gt;&lt;/code&gt;, etc.&lt;/p&gt;</description></item><item><title>Initialize the Server</title><link>https://learning-rust.github.io/labs/rest-api/initialize-the-server/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/initialize-the-server/</guid><description>&lt;h2 id="create-new-workspace"&gt;Create New Workspace&lt;/h2&gt;
 
 
 &lt;div class="alert alert-tip"&gt;
@@ -788,7 +807,7 @@ However, it&amp;rsquo;s good practice to specify the type on variables when usin
 &lt;li&gt;Unlike some languages like Go and JavaScript, Rust&amp;rsquo;s module tree is not purely based on the file system.
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;The root of the module tree begins with either &lt;code&gt;main.rs&lt;/code&gt; (in a binary crate) or &lt;code&gt;lib.rs&lt;/code&gt; (in a library crate).&lt;/p&gt;</description></item><item><title>OpenAPI Specification</title><link>https://learning-rust.github.io/labs/openapi-specification/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/openapi-specification/</guid><description>&lt;div class="alert alert-tip"&gt;
+&lt;p&gt;The root of the module tree begins with either &lt;code&gt;main.rs&lt;/code&gt; (in a binary crate) or &lt;code&gt;lib.rs&lt;/code&gt; (in a library crate).&lt;/p&gt;</description></item><item><title>OpenAPI Specification</title><link>https://learning-rust.github.io/labs/rest-api/openapi-specification/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/openapi-specification/</guid><description>&lt;div class="alert alert-tip"&gt;
 	&lt;div class="alert-header"&gt;
 		
 		
@@ -882,53 +901,7 @@ However, it&amp;rsquo;s good practice to specify the type on variables when usin
 	&lt;div class="alert-body"&gt;
 		&lt;p&gt;&lt;a href="https://www.buymeacoffee.com/dumindu" target="_blank" &gt;&lt;img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-dumindu-FFDD00?style=for-the-badge&amp;amp;logo=buymeacoffee&amp;amp;logoColor=333333&amp;amp;labelColor=f9f9f9" alt="buymeacoffee"&gt;&lt;/a&gt;
 &lt;a href="https://github.com/dumindu/dumindu/blob/master/Dumindu%20Madunuwan.pdf" target="_blank" &gt;&lt;img src="https://img.shields.io/badge/Open%20to%20work-%5BVisa%20Sponsorship%20Required%5D-FFDD00?style=for-the-badge&amp;amp;logo=readdotcv&amp;amp;logoColor=333333&amp;amp;labelColor=f9f9f9" alt="hireme"&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Global Technical Expertise: 12+ years of backend and DevOps work experience spanning Singapore, Vietnam, and Remote.&lt;/p&gt;</description></item><item><title>Overview</title><link>https://learning-rust.github.io/labs/overview/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/overview/</guid><description>&lt;div class="alert alert-assignment"&gt;
-	&lt;div class="alert-header"&gt;
-		
-		
-
-	&lt;svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"&gt;&lt;path d="M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h171q8-31 33.5-51.5T480-888q34 0 59.5 20.5T573-816h171q29.7 0 50.85 21.15Q816-773.7 816-744v528q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm0-72h528v-528H216v528Zm108-72h216q15.3 0 25.65-10.29Q576-308.58 576-323.79t-10.35-25.71Q555.3-360 540-360H324q-15.3 0-25.65 10.29Q288-339.42 288-324.21t10.35 25.71Q308.7-288 324-288Zm0-156h312q15.3 0 25.65-10.29Q672-464.58 672-479.79t-10.35-25.71Q651.3-516 636-516H324q-15.3 0-25.65 10.29Q288-495.42 288-480.21t10.35 25.71Q308.7-444 324-444Zm0-156h312q15.3 0 25.65-10.29Q672-620.58 672-635.79t-10.35-25.71Q651.3-672 636-672H324q-15.3 0-25.65 10.29Q288-651.42 288-636.21t10.35 25.71Q308.7-600 324-600Zm173-175q7-7 7-17t-7-17q-7-7-17-7t-17 7q-7 7-7 17t7 17q7 7 17 7t17-7ZM216-216v-528 528Z"/&gt;&lt;/svg&gt;
-
-
-		&lt;span&gt;
-		
-			What is this new series for?
-		
-		&lt;/span&gt;
-	&lt;/div&gt;
-	&lt;div class="alert-body"&gt;
-		&lt;ul&gt;
-&lt;li&gt;This is a new series that answers the question, &amp;ldquo;what&amp;rsquo;s next after the mastery of language syntax?&amp;rdquo;.&lt;/li&gt;
-&lt;li&gt;If you are willing to contribute human-written, production-grade, high-quality code, &lt;a href="https://github.com/learning-rust/learning-rust.github.io/discussions" target="_blank" &gt;your contributions are welcome&lt;/a&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-	&lt;/div&gt;
-&lt;/div&gt;&lt;table&gt;
- &lt;thead&gt;
- &lt;tr&gt;
- &lt;th&gt;&lt;/th&gt;
- &lt;th&gt;Project Scope&lt;/th&gt;
- &lt;th&gt;Technology Stack&lt;/th&gt;
- &lt;th&gt;Codebase&lt;/th&gt;
- &lt;th&gt;Support&lt;/th&gt;
- &lt;/tr&gt;
- &lt;/thead&gt;
- &lt;tbody&gt;
- &lt;tr&gt;
- &lt;td&gt;01&lt;/td&gt;
- &lt;td&gt;&lt;a href="https://learning-rust.github.io/labs/building-a-containerized-restful-api/" &gt;RESTful API Workspace&lt;/a&gt;&lt;/td&gt;
- &lt;td&gt;Axum, Tokio, Tower, Toasty ORM, Garde, Utoipa, Docker &amp;amp; PostgreSQL&lt;/td&gt;
- &lt;td&gt;&lt;a href="https://github.com/dumindu/axum" target="_blank" &gt;dumindu/axum&lt;/a&gt;&lt;/td&gt;
- &lt;td&gt;&lt;a href="https://www.buymeacoffee.com/dumindu" target="_blank" &gt;&lt;img src="https://img.shields.io/badge/Support-FFDD00?style=for-the-badge&amp;amp;logo=buymeacoffee&amp;amp;logoColor=333333&amp;amp;labelColor=f9f9f9" alt="support"&gt;&lt;/a&gt;&lt;/td&gt;
- &lt;/tr&gt;
- &lt;tr&gt;
- &lt;td&gt;02&lt;/td&gt;
- &lt;td&gt;&lt;a href="https://learning-rust.github.io/labs/building-an-authentication-restful-api/" &gt;AUTHN API Workspace&lt;/a&gt;&lt;/td&gt;
- &lt;td&gt;Axum, Tokio, Tower, Toasty ORM, Garde, Argon2, Utoipa, Docker &amp;amp; PostgreSQL&lt;/td&gt;
- &lt;td&gt;Coming next&lt;/td&gt;
- &lt;td&gt;N/A&lt;/td&gt;
- &lt;/tr&gt;
- &lt;/tbody&gt;
-&lt;/table&gt;</description></item><item><title>Ownership</title><link>https://learning-rust.github.io/docs/ownership/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/ownership/</guid><description>&lt;p&gt;We discussed in the &lt;a href="https://learning-rust.github.io/docs/traits/#derive-traits" &gt;Derive Traits&lt;/a&gt;, the usage of &lt;a href="https://doc.rust-lang.org/std/marker/trait.Copy.html" target="_blank" &gt;&lt;code&gt;Copy&lt;/code&gt; marker trait&lt;/a&gt; and &lt;a href="https://doc.rust-lang.org/std/clone/index.html" target="_blank" &gt;&lt;code&gt;.clone()&lt;/code&gt;&lt;/a&gt; with the below code.&lt;/p&gt;
+&lt;p&gt;Global Technical Expertise: 12+ years of backend and DevOps work experience spanning Singapore, Vietnam, and Remote.&lt;/p&gt;</description></item><item><title>Overview</title><link>https://learning-rust.github.io/labs/overview/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/overview/</guid><description>what&amp;rsquo;s next after the mastery of language syntax?</description></item><item><title>Overview</title><link>https://learning-rust.github.io/labs/rest-api/overview/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/overview/</guid><description>Building a Containerized RESTful API</description></item><item><title>Overview</title><link>https://learning-rust.github.io/labs/auth-platform/overview/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/auth-platform/overview/</guid><description>Building an Authentication Platform</description></item><item><title>Ownership</title><link>https://learning-rust.github.io/docs/ownership/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/ownership/</guid><description>&lt;p&gt;We discussed in the &lt;a href="https://learning-rust.github.io/docs/traits/#derive-traits" &gt;Derive Traits&lt;/a&gt;, the usage of &lt;a href="https://doc.rust-lang.org/std/marker/trait.Copy.html" target="_blank" &gt;&lt;code&gt;Copy&lt;/code&gt; marker trait&lt;/a&gt; and &lt;a href="https://doc.rust-lang.org/std/clone/index.html" target="_blank" &gt;&lt;code&gt;.clone()&lt;/code&gt;&lt;/a&gt; with the below code.&lt;/p&gt;
 
 
 
@@ -1039,7 +1012,7 @@ However, it&amp;rsquo;s good practice to specify the type on variables when usin
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;// ⭐️ no &amp;#34;x&amp;#34;, only single quotes
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Because of Unicode support, char is not a single byte, but four(32 bits).&lt;/p&gt;
 &lt;h2 id="i8-i16-i32-i64-i128"&gt;i8, i16, i32, i64, i128&lt;/h2&gt;
-&lt;p&gt;8, 16, 32, 64 and 128 bit fixed sized signed(+/-) integer types&lt;/p&gt;</description></item><item><title>Routes and Error Responses</title><link>https://learning-rust.github.io/labs/routes-and-error-responses/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/routes-and-error-responses/</guid><description>&lt;h2 id="request-and-response-structures"&gt;Request and Response Structures&lt;/h2&gt;
+&lt;p&gt;8, 16, 32, 64 and 128 bit fixed sized signed(+/-) integer types&lt;/p&gt;</description></item><item><title>Routes and Error Responses</title><link>https://learning-rust.github.io/labs/rest-api/routes-and-error-responses/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/routes-and-error-responses/</guid><description>&lt;h2 id="request-and-response-structures"&gt;Request and Response Structures&lt;/h2&gt;
 
 
 &lt;div class="alert alert-tip"&gt;
@@ -1479,7 +1452,7 @@ explicit panic&lt;/code&gt;&lt;/pre&gt;
 		&lt;/span&gt;
 	&lt;/div&gt;
 	&lt;div class="alert-body"&gt;
-		&lt;p&gt;We&amp;rsquo;ll discuss this in the &lt;a href="https://learning-rust.github.io/docs/vectors/#length-and-capacity" &gt;Length and Capacity&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>What's Next?</title><link>https://learning-rust.github.io/labs/whats-next/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/whats-next/</guid><description>&lt;h2 id="improve-development-environment"&gt;Improve Development Environment&lt;/h2&gt;
+		&lt;p&gt;We&amp;rsquo;ll discuss this in the &lt;a href="https://learning-rust.github.io/docs/vectors/#length-and-capacity" &gt;Length and Capacity&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>What's Next?</title><link>https://learning-rust.github.io/labs/rest-api/whats-next/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/rest-api/whats-next/</guid><description>&lt;h2 id="improve-development-environment"&gt;Improve Development Environment&lt;/h2&gt;
 
 
 &lt;div class="alert alert-assignment"&gt;
