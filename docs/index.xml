@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Learning Rust</title><link>https://learning-rust.github.io/</link><description>Recent content on Learning Rust</description><generator>Hugo</generator><language>en-US</language><atom:link href="https://learning-rust.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Architecture</title><link>https://learning-rust.github.io/labs/auth-platform/architecture/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/auth-platform/architecture/</guid><description>&lt;h2 id="login-with-google-flow-oauth2-pkce"&gt;Login with Google Flow (OAuth2/ PKCE)&lt;/h2&gt;
 &lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.oauth2-login-with-google.jpg" alt="Login with Google Flow"&gt;&lt;/p&gt;
 &lt;h2 id="normal-registration-verification--login-flow"&gt;Normal Registration, Verification &amp;amp; Login Flow&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.normal-registration-verification-login-flow.jpg" alt="Registration, Verification &amp;amp; Login Flow"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.normal-registration-verification-login.jpg" alt="Registration, Verification &amp;amp; Login Flow"&gt;&lt;/p&gt;
+&lt;h2 id="logout-flow"&gt;Logout Flow&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.logout.jpg" alt="Logout Flow"&gt;&lt;/p&gt;
 &lt;h2 id="api-doc"&gt;API Doc&lt;/h2&gt;
 &lt;h3 id="post-v1register"&gt;&lt;code&gt;[POST] /v1/register&lt;/code&gt;&lt;/h3&gt;
 &lt;ul&gt;
@@ -17,6 +19,21 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Response&lt;/strong&gt; : 201&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="post-v1verify"&gt;&lt;code&gt;[POST] /v1/verify&lt;/code&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Request&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;email&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;user@mail.com&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;code&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;ABC123&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Response&lt;/strong&gt; : 200&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id="post-v1login"&gt;&lt;code&gt;[POST] /v1/login&lt;/code&gt;&lt;/h3&gt;
@@ -37,19 +54,23 @@
 
 
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;access_token&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhdXRobi1zZXJ2aWNlIiwic3ViIjoiNDU0YzdjYjktNDdmYy00N2QxLWI0OGMtNGQxYmJhNTM4MmY3IiwiYXVkIjpbImF1dGhuLXNlcnZpY2UiXSwiZXhwIjoxNzkxODgzODc2LCJuYmYiOjE3OTE4ODAyNzYsImlhdCI6MTc5MTg4MDI3NiwianRpIjoiZThhYzU0MTYtZTc5NS00OTJhLTk5NzQtNTQ1NGRmNjJkYjJkIiwianRmIjoiNDA3Mjc5NGYtYmFhOS00ZGMxLWFiMzYtMmZkYWY4Yzc2ZmU1IiwiZGlkIjoiMDFhMTM0NjMtMjg0Yy03NDBkLWFhZTQtZWY1YmE3ZGJhYWRkIn0.fZ7o66oerQvJTaF7cnjA-6Pkqngg52bFQhul1WzLSdCgHJJE20ACSn1R4tPmjntNRiwlnvSkMqCaMcSu1sJhAg&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;access_token&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;&amp;lt;access_token&amp;gt;&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;token_type&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;Bearer&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;expires_in&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="mi"&gt;3600&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Cookies: Secure, HttpOnly, SameSite&lt;/strong&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;device_id&lt;/code&gt;: 5e883ae6-dd9f-4752-a0a4-bad440058ab8 (Path: /, Max-Age: 90 days)&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;refresh_token&lt;/code&gt;: d969e334-1f45-4822-8faf-1e83cf57f6e6%3A11cb0ece1626dee35799b43317639d2c96ec01e6ee0ee09620ecb28f0a554eb7 (Path: /v1/refresh, Max-Age: 7 days)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;device_id&lt;/code&gt;: &lt;device id-sha256 hash&gt; (Path: /, Max-Age: 90 days)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;refresh_token&lt;/code&gt;: &lt;token id-sha256 hash&gt; (Path: /v1/refresh, Max-Age: 7 days)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>Borrowing</title><link>https://learning-rust.github.io/docs/borrowing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/borrowing/</guid><description>&lt;h2 id="borrowing"&gt;Borrowing&lt;/h2&gt;
+&lt;/ul&gt;
+&lt;h3 id="post-v1logout"&gt;&lt;code&gt;[POST] /v1/logout&lt;/code&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Request&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Borrowing</title><link>https://learning-rust.github.io/docs/borrowing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/docs/borrowing/</guid><description>&lt;h2 id="borrowing"&gt;Borrowing&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;In a general sense, borrowing is taking something with the promise of returning it.&lt;/p&gt;

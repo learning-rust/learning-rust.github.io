@@ -1,0 +1,55 @@
+shape: sequence-diagram
+
+# Actors
+user: User {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F365-user.svg
+}
+
+browser: Browser {
+  shape: image
+  icon: https://icons.d2lang.com/dev%2Ffirefox.svg
+}
+server: Authn Service {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F112-server.svg
+}
+
+db: Database {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F119-database.svg
+}
+
+server: Authn Service {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F112-server.svg
+}
+
+redis: Dragonfly/ Redis {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F119-database.svg
+}
+
+# ==========================================
+# Logout Flow (POST /v1/logout)
+# ==========================================
+user -> browser: 1. Clicks Logout
+browser -> server: 2. POST /v1/logout (Authorization header: Bearer access token + Cookies: device_id)
+
+# Token & Cookie Validation in middleware
+server -> server: 3. Verify EdDSA signature, exp & extract jti, jft, did
+server -> redis: 4. Check EXISTS jwt:bl:jti (ensure token not already blacklisted via middleware)
+redis -> server: 5. Return not blacklisted
+
+# Revocation & Blacklisting
+server -> db: 6. Revoke refresh tokens where token family id matches
+db -> server: 7. Confirm refresh token revoked
+
+Blacklist Access Token (if remaining TTL > 0): {
+  shape: edge-group
+  server -> redis: 8. SETEX jwt:bl:jti "1" (with remaining_ttl_seconds)
+  redis -> server: 9. Return OK
+}
+
+# Clear Client Session
+server -> browser: 10. Return 200 OK + Set-Cookie (clear refresh_token [Path: /v1/refresh], Max-Age: -2 days)
