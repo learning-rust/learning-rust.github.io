@@ -1,53 +1,87 @@
 shape: sequence-diagram
 
-# Actors (Ordered left-to-right: OAuth2 Provider -> User -> Browser -> Server -> DB)
-google: OAuth2 Provider {
-  shape: image
-  icon: https://upload.wikimedia.org/wikipedia/commons/1/14/Google_Cloud_icon_%282026%29.svg
-}
+# Actors
 user: User {
   shape: image
   icon: https://icons.d2lang.com/essentials%2F365-user.svg
 }
+
 browser: Browser {
   shape: image
   icon: https://icons.d2lang.com/dev%2Ffirefox.svg
 }
+
 server: Authn Service {
   shape: image
   icon: https://icons.d2lang.com/essentials%2F112-server.svg
 }
+
 db: Database {
   shape: image
   icon: https://icons.d2lang.com/essentials%2F119-database.svg
 }
 
-# 1-5: Initiate Login & Generate PKCE/OIDC State
-user -> browser: 1. Clicks Google Login
-browser -> server: 2. POST /v1/google/login
-server -> server: 3. Generate state, nonce, code_verifier & code_challenge
-server -> db: 4. Save state, nonce, code_verifier
-server -> browser: 5. Return Google authorization_url
+nats: NATS {
+  shape: image
+  icon: https://docs.nats.io/img/nats-icon.svg
+}
 
-# 6-8: User Authentication at Google
-browser -> google: 6. Redirect to authorization_url (+ challenge, state, nonce)
-google -> user: 7. Render Google Login & Consent UI
-user -> google: 8. Submit Credentials & Approve
+worker: Authn Worker: Notify {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F112-server.svg
+}
 
-# 9-13: OAuth2 Callback & Token Exchange
-google -> browser: 9. Redirect to /v1/google/login/callback (code, state)
-browser -> server: 10. GET /v1/google/login/callback?code=...&state=...
-server -> db: 11. Fetch & validate state, nonce, code_verifier
-server -> google: 12. POST https://oauth2.googleapis.com/token (code + code_verifier)
-google -> server: 13. Return Google id_token & access_token
+mail: Mail Server {
+  shape: image
+  icon: https://icons.d2lang.com/essentials%2F112-server.svg
+}
 
-# 14-17: JWK Verification & Claims Check
-server -> google: 14. GET https://www.googleapis.com/oauth2/v3/certs (Fetch RS256 JWKs)
-google -> server: 15. Return Public JWKs (kid: 943a3a..., 9e7b71...)
-server -> server: 16. Verify id_token RS256 signature, nonce & email_verified == true
-server -> google: 17. POST https://oauth2.googleapis.com/revoke (Revoke Google Token)
+# ==========================================
+# Phase 1: Registration (POST /v1/register)
+# ==========================================
+user -> browser: 1. Submit email & password
+browser -> server: 2. POST /v1/register (email, password)
+server -> server: 3. Hash password & generate verification code + hash
+server -> db: 4. Save registration (email, password_hash, verification_code_hash, verification_code_expires_at, verification_attempts: 0, created_at)
+server -> nats: 5. Publish Rkyv Verification Email (email, code, expires_at)
+server -> browser: 6. Return 201 Created (Check email for code)
 
-# 18-20: Local Session & Token Issuance
-server -> server: 18. Generate EdDSA (Ed25519) access_token, device_id & refresh_token
-server -> db: 19. Save SHA256 hashes of refresh_token & device_id
-server -> browser: 20. Return JSON (EdDSA access_token) + Set-Cookie (device_id, refresh_token)
+# Async Email Delivery
+nats -> worker: 7. Consume Rkyv Verification Email message
+worker -> worker: 8. Zero-copy Deserialize + Render email template
+worker -> mail: 9. Send verification email via SMTP
+mail -> user: 10. Deliver verification code to inbox
+
+# ==========================================
+# Phase 2: Verification (POST /v1/verify)
+# ==========================================
+user -> browser: 11. Enter verification code
+browser -> server: 12. POST /v1/verify (email, code)
+server -> db: 13. Fetch user & check verification_attempts / expires_at
+server -> server: 14. Verify SHA256(code) == verification_code_hash
+server -> db: 15. Move registration -> users/ user_passwords + delete registration
+server -> browser: 16. Return 200 OK (Email verified)
+
+# ==========================================
+# Phase 3: Password Login (POST /v1/login)
+# ==========================================
+user -> browser: 17. Enter email & password
+browser -> server: 18. POST /v1/login (email, password + Cookie: device_id (if present) )
+server -> db: 19. Fetch user & status == active
+server -> server: 20. Verify password against password_hash
+server -> db: 21. Lookup SHA256(device_id) cookie (if present)
+
+# New Device Notification Branch (when device_id is missing or unrecognized)
+New Device email (if device_id missing or unknown): {
+  shape: edge-group
+  server -> nats: 22. Publish Rkyv New Device Email (email, ip, device, location, timestamp)
+  nats -> worker: 23. Consume Rkyv New Device Email
+  worker -> worker: 24. Zero-copy deserialize + Render email template
+  worker -> mail: 25. Send new device email via SMTP
+  mail -> user: 26. Deliver new device email to inbox
+}
+
+# Local Session & Token Issuance
+server -> server: 27. Generate EdDSA access_token, device_id & refresh_token
+server -> db: 28. Save SHA256 hashes of refresh_token & device_id
+server -> browser: 29. Return JSON (EdDSA access_token) + Set-Cookie (device_id, refresh_token)
