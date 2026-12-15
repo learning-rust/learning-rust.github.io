@@ -91,3 +91,4 @@ menus:
 ignoreFiles:
   - ".*-mermaid\\.md$"
   - ".*\\.d2$"
+  - justfile

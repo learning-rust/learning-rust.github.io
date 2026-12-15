@@ -23,10 +23,10 @@ db: Database {
 }
 
 # 1-5: Initiate Login & Generate PKCE/OIDC State
-user -> browser: 1. Clicks Google Login
+user -> browser: 1. Clicks Login with Google
 browser -> server: 2. POST /v1/google/login
 server -> server: 3. Generate state, nonce, code_verifier & code_challenge
-server -> db: 4. Save state, nonce, code_verifier
+server -> db: 4. Save oauth_challenges (state, nonce, code_verifier)
 server -> browser: 5. Return Google authorization_url
 
 # 6-8: User Authentication at Google
@@ -37,17 +37,18 @@ user -> google: 8. Submit Credentials & Approve
 # 9-13: OAuth2 Callback & Token Exchange
 google -> browser: 9. Redirect to /v1/google/login/callback (code, state)
 browser -> server: 10. GET /v1/google/login/callback?code=...&state=...
-server -> db: 11. Fetch & validate state, nonce, code_verifier
-server -> google: 12. POST https://oauth2.googleapis.com/token (code + code_verifier)
-google -> server: 13. Return Google id_token & access_token
+server -> db: 11. Fetch oauth_challenges by state
+server -> server: 12. Validate state, nonce, code_verifier
+server -> google: 13. POST https://oauth2.googleapis.com/token (client_id, client_secret, code, code_verifier)
+google -> server: 14. Return Google access_token
 
-# 14-17: JWK Verification & Claims Check
-server -> google: 14. GET https://www.googleapis.com/oauth2/v3/certs (Fetch RS256 JWKs)
-google -> server: 15. Return Public JWKs (kid: 943a3a..., 9e7b71...)
-server -> server: 16. Verify id_token RS256 signature, nonce & email_verified == true
-server -> google: 17. POST https://oauth2.googleapis.com/revoke (Revoke Google Token)
+# 15-18: JWK Verification & Claims Check
+server -> google: 15. GET https://www.googleapis.com/oauth2/v3/certs (Fetch RS256 JWKs)
+google -> server: 16. Return Google JWKs (kid: 943a3a..., 9e7b71...)
+server -> server: 17. Verify Google access_token RS256 signature, nonce & email_verified == true
+server -> google: 18. POST https://oauth2.googleapis.com/revoke (Revoke Google access_token)
 
-# 18-20: Local Session & Token Issuance
-server -> server: 18. Generate EdDSA (Ed25519) access_token, device_id & refresh_token
-server -> db: 19. Save SHA256 hashes of refresh_token & device_id
-server -> browser: 20. Return JSON (EdDSA access_token) + Set-Cookie (device_id, refresh_token)
+# 19-21: Local Session & Token Issuance
+server -> server: 19. Generate EdDSA (Ed25519) access_token, device_id & refresh_token
+server -> db: 20. Save SHA256 hashes of refresh_token & device_id
+server -> browser: 21. Return JSON (EdDSA access_token) + Set-Cookie (device_id, refresh_token)

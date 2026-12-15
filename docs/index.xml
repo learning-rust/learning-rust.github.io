@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Learning Rust</title><link>https://learning-rust.github.io/</link><description>Recent content on Learning Rust</description><generator>Hugo</generator><language>en-US</language><atom:link href="https://learning-rust.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Architecture</title><link>https://learning-rust.github.io/labs/auth-platform/architecture/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://learning-rust.github.io/labs/auth-platform/architecture/</guid><description>&lt;h2 id="login-with-google-flow-oauth2-pkce"&gt;Login with Google Flow (OAuth2/ PKCE)&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.oauth2-login-with-google.jpg" alt="Login with Google Flow"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.oauth2-login-with-google.svg" alt="Login with Google Flow"&gt;&lt;/p&gt;
 &lt;h2 id="normal-registration-verification--login-flow"&gt;Normal Registration, Verification &amp;amp; Login Flow&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.normal-registration-verification-login.jpg" alt="Registration, Verification &amp;amp; Login Flow"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.normal-registration-verification-login.svg" alt="Registration, Verification &amp;amp; Login Flow"&gt;&lt;/p&gt;
 &lt;h2 id="logout-flow"&gt;Logout Flow&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.logout.jpg" alt="Logout Flow"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://learning-rust.github.io/labs/b2.logout.svg" alt="Logout Flow"&gt;&lt;/p&gt;
 &lt;h2 id="api-doc"&gt;API Doc&lt;/h2&gt;
 &lt;h3 id="post-v1register"&gt;&lt;code&gt;[POST] /v1/register&lt;/code&gt;&lt;/h3&gt;
 &lt;ul&gt;

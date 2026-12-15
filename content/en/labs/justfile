@@ -1,0 +1,7 @@
+theme := "8"
+
+# Parse D2 images
+d2:
+    @d2 b2.logout.d2 --pad 10 --theme {{ theme }}
+    @d2 b2.normal-registration-verification-login.d2 --pad 10 --theme {{ theme }}
+    @d2 b2.oauth2-login-with-google.d2 --pad 10 --theme {{ theme }}
