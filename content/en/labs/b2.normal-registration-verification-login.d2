@@ -84,4 +84,4 @@ New Device email (if device_id missing or unknown): {
 # Local Session & Token Issuance
 server -> server: 27. Generate EdDSA access_token, device_id & refresh_token
 server -> db: 28. Save SHA256 hashes of refresh_token & device_id
-server -> browser: 29. Return JSON (EdDSA access_token) + Set-Cookie (device_id, refresh_token)
+server -> browser: 29. Return JSON (EdDSA access_token) + Set-Cookie HttpOnly,SameSite,Secure (device_id, refresh_token)

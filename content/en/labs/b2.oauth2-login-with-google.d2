@@ -40,15 +40,15 @@ browser -> server: 10. GET /v1/google/login/callback?code=...&state=...
 server -> db: 11. Fetch oauth_challenges by state
 server -> server: 12. Validate state, nonce, code_verifier
 server -> google: 13. POST https://oauth2.googleapis.com/token (client_id, client_secret, code, code_verifier)
-google -> server: 14. Return Google access_token
+google -> server: 14. Return Google id_token, access_token
 
 # 15-18: JWK Verification & Claims Check
 server -> google: 15. GET https://www.googleapis.com/oauth2/v3/certs (Fetch RS256 JWKs)
 google -> server: 16. Return Google JWKs (kid: 943a3a..., 9e7b71...)
-server -> server: 17. Verify Google access_token RS256 signature, nonce & email_verified == true
-server -> google: 18. POST https://oauth2.googleapis.com/revoke (Revoke Google access_token)
+server -> server: 17. Verify Google id_token RS256 signature, nonce & email_verified == true
+server -> google: 18. POST https://oauth2.googleapis.com/revoke (+ access_token)
 
 # 19-21: Local Session & Token Issuance
 server -> server: 19. Generate EdDSA (Ed25519) access_token, device_id & refresh_token
 server -> db: 20. Save SHA256 hashes of refresh_token & device_id
-server -> browser: 21. Return JSON (EdDSA access_token) + Set-Cookie (device_id, refresh_token)
+server -> browser: 21. Return JSON (EdDSA access_token) + Set-Cookie HttpOnly,SameSite,Secure (device_id, refresh_token)
