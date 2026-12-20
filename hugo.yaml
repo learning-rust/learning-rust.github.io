@@ -42,7 +42,7 @@ markup:
 params:
   project:
     startYear: 2016
-    presentYear: 2026
+    presentYear: 2027
     repo:
       main: https://github.com/learning-rust/learning-rust.github.io
     themeColor:
