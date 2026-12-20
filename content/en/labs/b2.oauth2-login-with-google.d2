@@ -35,8 +35,8 @@ google -> user: 7. Render Google Login & Consent UI
 user -> google: 8. Submit Credentials & Approve
 
 # 9-13: OAuth2 Callback & Token Exchange
-google -> browser: 9. Redirect to /v1/google/login/callback (code, state)
-browser -> server: 10. GET /v1/google/login/callback?code=...&state=...
+google -> browser: 9. Redirect to web/app: GET /v1/google/login/callback?code=...&state=...
+browser -> server: 10. POST /v1/google/login/callback (code, state, device_name + Cookie: device_id (if present))
 server -> db: 11. Fetch oauth_challenges by state
 server -> server: 12. Validate state, nonce, code_verifier
 server -> google: 13. POST https://oauth2.googleapis.com/token (client_id, client_secret, code, code_verifier)
